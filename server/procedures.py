@@ -22,5 +22,14 @@ def tarea_lenta(segundos):
     return segundos
 
 
-# TODO (alumno):
-# Añadir al menos dos procedimientos remotos adicionales.
+# TODO Añadir al menos dos procedimientos remotos adicionales.
+# He decido añadir dividir y restar aunque sea lo 
+# más simple para rellenar todas las operacion basicas que faltan.
+
+def restar(a, b):
+    return a - b
+
+
+def dividir(a, b):
+    return a / b
+

@@ -124,3 +124,7 @@ Respuesta de error:
 - Usar JSON.
 - No usar frameworks RPC.
 - Mantener separado el código de aplicación de la lógica de comunicación.
+
+## Documentación y seguimiento
+
+El contexto, el plan de desarrollo y el registro de avances están en [docs](docs/README.md), con notas Markdown compatibles con Obsidian.
