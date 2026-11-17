@@ -1,0 +1,13 @@
+Generated with the built-in image generation tool.
+
+Use case: illustration-story / editorial academic cover.
+Create ONE finished portrait A4 cover, approximately 1:1.414 width-to-height, full bleed, high resolution, ready to insert as the first page of a university report.
+The supplied image is a STYLE AND COMPOSITION REFERENCE ONLY. Closely follow its restrained Canva-style flat vector illustration, navy background, cream bold typography, bright turquoise angular corner accents, confident simple silhouettes and navy outlines. Replace the car/document subject with a clearly readable client-server computing illustration. This is a fresh cover, not a mockup or a photographed page.
+
+Exact title, correctly spelled with the accented á and a normal hyphen: "Práctica RPC - PSDI". Place the title centered in the upper third, very large, bold clean rounded geometric sans serif, warm off-white, like the reference's heavy display type. It can wrap into two lines as "Práctica" then "RPC - PSDI", with generous safe margins. Do not add any other headings, subtitles, author names, dates, logos or watermarks.
+
+Background: rich solid dark navy #031e42, extending to all page edges. Turquoise #12c4ce diagonally clipped corner ribbons at the top-left and bottom-right, similar in scale and geometry to the reference, thin secondary parallel accent stroke. No border.
+
+Main illustration in the middle and lower half: a client laptop at the front-left and a compact upright server rack at the back-right, drawn as professional flat vector-style shapes with clean dark navy linework, turquoise main surfaces, off-white screen and details. Laptop screen has just simple dark navy code brackets and a few short turquoise code lines, no tiny text. Server has three large horizontal bays, clean vents, tiny off-white status indicators. Connect laptop and server visually with two simple opposing curved arrows, one turquoise and one off-white, conveying RPC request and response. Keep both devices substantial, balanced and visually connected, occupying the same lower-middle visual weight as the illustration in the reference. Add only a minimal turquoise grounding stroke beneath them. Make it feel like a human-designed Canva academic cover using carefully selected matching vector artwork.
+
+Constraints: flat 2D graphic, limited navy/turquoise/off-white palette, consistent stroke thickness, crisp edges, good negative space, polished restrained hierarchy. No photorealism, no 3D render, no glowing neon, no circuit-board texture, no particles, no generic AI network web, no floating badges, no excessive gradients, no unnecessary decoration. The title must be legible at normal page size.

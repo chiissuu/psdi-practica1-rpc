@@ -10,6 +10,9 @@ from __future__ import annotations
 import socket
 import unittest
 
+from server.rpc_server import RPCServer
+from server.procedures import sumar
+
 from common.protocol import send_json, recv_json
 
 
@@ -34,12 +37,21 @@ class ProtocolTests(unittest.TestCase):
 
 
 class StudentTests(unittest.TestCase):
-    @unittest.skip("Activar cuando RPCClient y RPCServer estén implementados.")
-    def test_rpc_sumar(self):
-        # TODO (alumno):
-        # Añadir una prueba de integración o de dispatch.
-        self.fail("Pendiente")
 
+    def test_rpc_sumar(self):
+
+        # 1. Creamos el objeto servidor RPC y registramos sumar.
+        rpc = RPCServer()
+        rpc.register("sumar", sumar)
+
+        # 2. Preparamos una peticion como la que recibiria del cliente.
+        peticion = {"function": "sumar", "args": [4, 7],}
+
+        # 3. Procesamos la peticion directamente con el dispatcher.
+        respuesta = rpc.dispatch(peticion)
+
+        # 4. Comprobamos que devuelve exactamente la respuesta esperada como en clase.
+        self.assertEqual(respuesta, {"status": "ok", "result": 11},)
 
 if __name__ == "__main__":
     unittest.main()

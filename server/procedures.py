@@ -17,14 +17,14 @@ def potencia(a, b):
 
 
 def tarea_lenta(segundos):
-    """Útil para comprobar posteriormente la concurrencia."""
+    """Util para comprobar posteriormente la concurrencia."""
     time.sleep(segundos)
     return segundos
 
 
-# TODO Añadir al menos dos procedimientos remotos adicionales.
-# He decido añadir dividir y restar aunque sea lo 
-# más simple para rellenar todas las operacion basicas que faltan.
+# TODO Anadir al menos dos procedimientos remotos adicionales.
+# He decido anadir dividir y restar aunque sea lo 
+# mas simple para rellenar todas las operacion basicas que faltan.
 
 def restar(a, b):
     return a - b

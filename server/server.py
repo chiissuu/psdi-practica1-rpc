@@ -4,7 +4,6 @@ Servidor TCP
 He explicado todo lo que se hace aparte de los TODO's ya que habia elementos 
 que no sabia lo que estaban haciendo.
 
-En los comentarios que aparezca TODO es todo lo que he tenido que añadir para llevar acabo la practica.
 """
 
 from __future__ import annotations
@@ -13,28 +12,31 @@ import socket
 
 from common.protocol import send_json, recv_json
 
-# TODO. Necesitamos importar la clase RPCServer, que permite crear un objeto
-# con el registro de procedimientos y los métodos register() y dispatch().
+# Necesitamos importar la clase RPCServer, que permite crear un objeto
+# con el registro de procedimientos y los metodos register() y dispatch().
 from server.rpc_server import RPCServer
 
-# TODO. Importamos las funciones que este servidor ofrecerá a los clientes.
-# Estas funciones están definidas en procedures.py.
+# Importamos las funciones que este servidor ofrecera a los clientes.
+# Estas funciones estan definidas en procedures.py.
 from server.procedures import sumar, multiplicar, potencia, tarea_lenta, restar, dividir
+
+# Importamos el pool de hilos utilizado en el ejemplo de clase, para poder conectar vrios clientes a la vez.
+from concurrent.futures import ThreadPoolExecutor
 
 # Definimos el host y el puerto del servidor.
 HOST = "0.0.0.0"
 PORT = 5000
 
-# TODO. Creamos el objeto que va a registrar y ejecutar 
+# Creamos el objeto que va a registrar y ejecutar 
 # los porcedimientos que vengan en las peticiones del client
-# Su constructor prepara el diccionario vacío self._procedures,
+# Su constructor prepara el diccionario vacio self._procedures,
 # donde guardaremos los procedimientos disponibles.
 rpc_server = RPCServer()
 
-# TODO. Registramos los procedimientos que podrá solicitar el cliente.
-# Cada llamada a register() recibe: Un nombre de texto y una función de Python
+# Registramos los procedimientos que podra solicitar el cliente.
+# Cada llamada a register() recibe: Un nombre de texto y una funcion de Python
 # Ejemplo de como funciona internamente: register("sumar", sumar) guarda: self._procedures["sumar"] = sumar
-# Importate, pasamos las funciones sin paréntesis porque queremos guardarlas, no ejecutarlas todavía
+# Importate, pasamos las funciones sin parentesis porque queremos guardarlas, no ejecutarlas todavia
 rpc_server.register("sumar", sumar)
 rpc_server.register("multiplicar", multiplicar)
 rpc_server.register("potencia", potencia)
@@ -45,11 +47,11 @@ rpc_server.register("dividir", dividir)
 
 def main():
 
-    # Avisamos cuando se ejecute este server.py la información del servidor que hemos definido.
+    # Avisamos cuando se ejecute este server.py la informacion del servidor que hemos definido.
     print(f"Servidor escuchando en {HOST}:{PORT}")
 
     # Se crea un socket IPv4 (AF_INET) que utiliza TCP (SOCK_STREAM).
-    # Con el with controlamos el socket, se termina el socket cuando se salga de él.
+    # Con el with controlamos el socket, se termina el socket cuando se salga de el.
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as server_socket:
 
         # Si se reinicia el servidor, se facilita reutiliza la direccion mediante:
@@ -61,49 +63,58 @@ def main():
         # El socket acepta conexiones entrantes:
         server_socket.listen()
 
-        # Vamos a mentener al servidor escuchando con un bucle while para atender a los clientes continuamente.
-        while True:
+        # Creamos un pool con un maximo de dos hilos trabajadores por ejemplo.
+        # Si ambos estan ocupados, los nuevos trabajos esperan en cola.
+        with ThreadPoolExecutor(max_workers=2) as pool:
 
-            # Se espera hasta que se conecte un cliente.
-            # Y una vez se conecte, al servidor se le devuelve un socket y su dirección
-            # para relaizar la comunicación.
-            client_socket, address = server_socket.accept()
+            # Vamos a mentener al servidor escuchando con un bucle while para atender a los clientes continuamente.
+            while True:
 
-            # with que va a controlar el el cierre de la conexión con el cliente.
-            with client_socket:
+                # Se espera hasta que se conecte un cliente.
+                # Y una vez se conecte, al servidor se le devuelve un socket y su direccion
+                # para relaizar la comunicacion.
+                client_socket, address = server_socket.accept()
 
-                # Mostramos un mensaje al servidor cuando se tenga una conexión con un cliente
-                # exponiendo su dirección.
-                print(f"Conexión recibida desde {address}")
-                
-                try:
-
-                    # Recibimos la petición del cliente en json. 
-                    # Y la procesamos para que sea un diccionario para trabajar con la request.
-                    request = recv_json(client_socket)
-
-                    # Imprimimos en el servidor su mensaje.
-                    print("Mensaje recibido:", request)
-
-                    # TODO. Sustituimos la respuesta temporal que nos dicen por la respuesta que devuelve dispatch().
-                    # Pasamos a dispatch() el diccionario request recibido del cliente.
-                    # El método valida la petición, busca la función registrada y la ejecuta con los argumentos indicados.
-                    # Guardamos en response el diccionario que devuelve: Si todo funciona: {"status": "ok", "result": resultado}. O si ocurre un error: {"status": "error", ...}.
-                    response = rpc_server.dispatch(request)
-
-                    # Convertimos la respuesta en JSON y la enviamos al cliente.
-                    send_json(client_socket, response)
+                # Entregamos la conexion al pool.
+                # Un trabajador ejecutara atender_cliente con estos argumentos.
+                # submit() no espera a que termine la atencion del cliente.
+                pool.submit(atender_cliente, client_socket, address)
 
 
-                # En el caso en el que haya existido algún porblema
-                # al recibir la petición del cliente se activa la excepción.
-                except Exception as exc:
-                    print(f"Error atendiendo la conexión: {exc}")
+   
+# Funcion atender cliente para atender a varios clientes simultaneamente.
+def atender_cliente(client_socket, address):
 
-            # TODO (alumno):
-            # Esta implementación es secuencial.
-            # Modificarla al final de la práctica para atender
-            # múltiples clientes simultáneamente.
+    # with que va a controlar el cierre de la conexion con el cliente.
+    with client_socket:
+
+        # Mostramos un mensaje en la terminal del servidor cuando se tenga
+        # una conexion con un cliente, exponiendo su direccion.
+        print(f"Conexion recibida desde {address}")
+
+        try:
+
+            # Recibimos la peticion del cliente en JSON.
+            # Y la procesamos para que sea un diccionario para trabajar con la request.
+            request = recv_json(client_socket)
+
+            # Imprimimos en el servidor su mensaje.
+            print("Mensaje recibido:", request)
+
+            # Sustituimos la respuesta temporal por la respuesta que devuelve dispatch().
+            # Pasamos a dispatch() el diccionario request recibido del cliente.
+            # El metodo valida la peticion, busca la funcion registrada y la ejecuta con los argumentos indicados.
+            # Guardamos en response el diccionario que devuelve: si todo funciona, {"status": "ok", "result": resultado}.
+            # O si ocurre un error, {"status": "error", ...}.
+            response = rpc_server.dispatch(request)
+
+            # Convertimos la respuesta en JSON y la enviamos al cliente.
+            send_json(client_socket, response)
+
+        # En el caso en el que haya existido algun problema
+        # al recibir, procesar o enviar la peticion, se captura la excepcion.
+        except Exception as exc:
+            print(f"Error atendiendo la conexion: {exc}")
 
 
 if __name__ == "__main__":
