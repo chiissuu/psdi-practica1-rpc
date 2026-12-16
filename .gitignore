@@ -3,5 +3,16 @@ __pycache__/
 .venv/
 venv/
 .env
+.env.*
+.aws/
 .idea/
 .vscode/
+
+# Claves, capturas de red y archivos generados.
+*.pem
+*.ppk
+*.key
+*.har
+*.log
+*.zip
+entrega/
