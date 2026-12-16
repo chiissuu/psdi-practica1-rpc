@@ -14,4 +14,4 @@ Puedes abrir esta carpeta `docs` como un vault o copiarla dentro de tu vault de 
 
 Al completar un paso, actualizar su estado en el plan y añadir una entrada al registro de avances. Incluir explicaciones, decisiones, archivos modificados, traslado mediante WinSCP, comandos y resultados de las pruebas.
 
-El [README del proyecto](../README.md) conserva las instrucciones proporcionadas para la práctica.
+El [README del proyecto](../README.md) resume la versión implementada, su arquitectura, ejecución y pruebas.
