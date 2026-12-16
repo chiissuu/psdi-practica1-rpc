@@ -94,7 +94,8 @@ Respuesta de error:
 │   ├── rpc_server.py
 │   └── server.py
 ├── tests/
-│   └── test_rpc.py
+│   ├── test_rpc.py
+│   └── test_security.py
 ├── docs/
 ├── requirements.txt
 ├── .gitignore
@@ -144,6 +145,16 @@ El resultado esperado es `11`.
 
 Las direcciones del laboratorio pueden cambiar o dejar de estar disponibles; el repositorio permite reproducir el sistema en otro servidor.
 
+## Límites de seguridad
+
+- Hasta 20 conexiones aceptadas, contando las atendidas y las que esperan. Si se alcanza el límite, se cierra la conexión nueva.
+- Diez segundos para recibir la cabecera y el cuerpo completos. Recibir bytes sueltos no reinicia ese plazo.
+- Mensajes de hasta 64 KiB, conservando el formato original de cuatro bytes más JSON.
+- Operaciones aritméticas con números entre -1.000.000 y 1.000.000; exponentes entre -100 y 100.
+- `tarea_lenta` acepta esperas entre cero y diez segundos. Las pruebas de dos segundos siguen funcionando.
+
+El servidor sigue utilizando dos trabajadores. Estas comprobaciones no añaden autenticación: al desplegar en EC2 se debe mantener el acceso al puerto restringido a la IP del cliente.
+
 ## Pruebas
 
 Desde la raíz del proyecto:
@@ -152,7 +163,7 @@ Desde la raíz del proyecto:
 python -m unittest discover -s tests -v
 ```
 
-Las dos pruebas automáticas comprueban el intercambio de un mensaje mediante el protocolo y la ejecución de `sumar(4, 7)` a través del dispatcher.
+Las dos pruebas originales comprueban el protocolo y la ejecución de `sumar(4, 7)` mediante el dispatcher. Las ocho pruebas de `test_security.py` comprueban los límites de recepción y tamaño, la liberación de trabajadores, los argumentos rechazados y la compatibilidad con las operaciones anteriores.
 
 El cliente de ejemplo permite comprobar, con el servidor arrancado, las seis operaciones, un procedimiento inexistente, argumentos insuficientes, la división entre cero y un timeout. Con el servidor detenido también se puede comprobar el error de conexión.
 
